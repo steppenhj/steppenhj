@@ -33,6 +33,6 @@ STM32F446RE (bxCAN) + STM32F411RE (MCP2515 over SPI) · CAN 2.0 · 500 kbps
 `C` `STM32 HAL` `bxCAN` `MCP2515` `SPI`
 
 ## About
-Kyungpook National University — Applied Biology, double major in Computer Science (AI Computing), graduating Feb 2027
-Engineer Information Processing (Korean national IT certification) · AWS Certified Cloud Practitioner
-Open to new-grad embedded / firmware roles from 2027 · hermann8hesse@gmail.com
+- Kyungpook National University — Applied Biology, double major in Computer Science (AI Computing), graduating Feb 2027
+- Engineer Information Processing (Korean national IT certification) · AWS Certified Cloud Practitioner
+- Open to new-grad embedded / firmware roles from 2027 · hermann8hesse@gmail.com
