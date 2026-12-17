@@ -1,37 +1,39 @@
-# 박해진 · Park Haejin
+# Haejin Park (박해진)
 
-경북대학교 응용생물학 · 컴퓨터학부 인공지능컴퓨팅(복수전공) · 2027년 2월 졸업 예정
-임베디드 SW를 공부하고 있습니다. MCU 펌웨어와 임베디드 리눅스 드라이버, 두 프로세서 사이의 통신과 안전 정지를 주로 다룹니다.
+Embedded software developer working on MCU firmware, embedded Linux drivers, and safe communication between two processors.
+Kyungpook National University · Applied Biology, double major in Computer Science (AI Computing) · Graduating Feb 2027
+Open to new-grad embedded / firmware roles starting in 2027.
 
-## 프로젝트
+## Projects
 
-### [rpi5-camera-bsp](https://github.com/steppenhj/rpi5-camera-bsp) — 카메라를 커널 단부터 다시 올리기
-라즈베리파이 5 카메라 모듈 3(IMX708)을 자동 인식 없이 직접 올린 프로젝트
+### [rpi5-camera-bsp](https://github.com/steppenhj/rpi5-camera-bsp) — Camera bring-up at the kernel level
+Brought up the Raspberry Pi 5 Camera Module 3 (IMX708) manually instead of relying on auto-detection.
 
-- 디바이스 트리 오버레이 직접 작성 · 실행 중 커널과 같은 시점 소스로 센서 드라이버 빌드 · 기본 모듈 교체
-- 드라이버 안 `ktime` 구간 기록으로 병목 확인 — 모드 전환마다 전원 재투입 · 공통 레지스터 재기록
-- 전원 관리 수정 백포트 + 카메라 I2C 100 → 400kHz로 모드 전환 **74.7ms → 14.2ms** (양 끝 각 50회 평균 · 백포트만 45.7ms)
+- Wrote the Device Tree overlay, built the sensor driver from source matching the running kernel, and replaced the stock module
+- Found the bottleneck with `ktime` timestamps inside the driver: every mode switch re-powered the sensor and rewrote the common registers
+- Backported an upstream power-management fix and raised camera I2C from 100 kHz to 400 kHz: mode switch **74.7 ms → 14.2 ms** (average of 50 runs before and after; 45.7 ms with the backport alone)
 
 `C` `Linux kernel module` `Device Tree` `I2C`
 
-### [Neuro-Drive](https://github.com/steppenhj/Neuro-Drive) — RPi 5 + STM32 분산 제어 RC카
-라즈베리파이 5(Linux)가 웹 조종 · 네트워크 · 모드 관리, STM32(FreeRTOS)가 모터 제어 · 안전 정지를 맡는 구조
+### [Neuro-Drive](https://github.com/steppenhj/Neuro-Drive) — Distributed RC car control with RPi 5 + STM32
+Raspberry Pi 5 (Linux) handles web control, networking and mode management; STM32 (FreeRTOS) handles motor control and safe stops.
 
-- 리눅스 유저 공간의 제어 주기 한계로 STM32 분리 · 모터 태스크 `osDelayUntil` 10ms 주기 고정
-- 통신 500ms 두절 시 정지하는 감시를 STM32 · 호스트 두 층에 배치 · Return-to-Home 중 오탐은 keep-alive로 해결
-- UART 부트로더 직접 구현 — CRC 통과 이미지에만 검증 완료 표시 · 전송이 끊겨도 반쯤 쓴 이미지로 넘어가지 않는 것을 보드에서 확인
+- Moved motor control to the STM32 because Linux user space could not hold a steady control period; the motor task runs every 10 ms with `osDelayUntil`
+- Placed a 500 ms communication-loss stop on both the STM32 and the host
+- Fixed false stops during Return-to-Home by watching a server keep-alive instead of operator commands, without loosening the 500 ms limit
+- Implemented a UART bootloader: only images that pass CRC are marked valid, and an interrupted transfer never jumps to a half-written image (verified on the board)
 
 `C` `C++17` `FreeRTOS` `STM32F411RE` `STM32F446RE` `Raspberry Pi 5` `UART` `UDP`
 
-### [multi-mcu-can](https://github.com/steppenhj/multi-mcu-can) — STM32 두 노드 CAN 2.0 통신
-- F446RE(내장 bxCAN) · F411RE(SPI-MCP2515)를 500kbps 한 버스로 묶어 하트비트 송수신
-- 500kbps 선택 — 두 보드 클럭(45MHz · 8MHz)에서 모두 오차 없이 나눠떨어지는 속도
-- 전원 · GND → 루프백 → 2노드 순서로 단계별 검증
+### [multi-mcu-can](https://github.com/steppenhj/multi-mcu-can) — Two-node CAN 2.0 between STM32 boards
+- Connected an F446RE (built-in bxCAN) and an F411RE (MCP2515 over SPI) on one 500 kbps bus exchanging heartbeats
+- Chose 500 kbps because both clocks (45 MHz and 8 MHz) give an exact bit time at that rate
+- Verified step by step: power and GND → loopback → two nodes
 
 `C` `STM32 HAL` `bxCAN` `MCP2515` `SPI`
 
-## 자격
-정보처리기사(2026) · AWS Certified Cloud Practitioner(2025)
+## Certifications
+Engineer Information Processing (Korean national IT certification, 2026) · AWS Certified Cloud Practitioner (2025)
 
-## 연락
+## Contact
 hermann8hesse@gmail.com
