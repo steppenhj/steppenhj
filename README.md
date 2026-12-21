@@ -1,5 +1,3 @@
-# Haejin Park (박해진)
-
 I build embedded software that runs on real boards — MCU firmware, embedded Linux drivers, and safe communication between processors. I track problems down by measuring, not guessing.
 
 ## Projects
